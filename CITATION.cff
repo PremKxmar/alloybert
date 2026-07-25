@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "AlloyBERT: Benchmarking Language-Model Representations for Alloy Property Prediction"
+abstract: >-
+  A reproducible benchmark testing whether natural-language representations of
+  refractory alloys give a fine-tuned RoBERTa encoder an advantage over shallow
+  models reading the same numeric features. Includes a pure-NumPy metric suite
+  with calibration metrics, token-level attribution, and a data-quality audit
+  that identified 46.6% test-set contamination in the original splits.
+type: software
+authors:
+  - given-names: "Prem"
+    family-names: "Kumar"
+    alias: "PremKxmar"
+repository-code: "https://github.com/PremKxmar/alloybert"
+url: "https://github.com/PremKxmar/alloybert"
+license: MIT
+version: "1.0.0"
+date-released: "2026-07-25"
+keywords:
+  - materials-informatics
+  - machine-learning
+  - transformers
+  - roberta
+  - alloy-design
+  - high-entropy-alloys
+  - benchmarking
