@@ -1,0 +1,42 @@
+# ==============================================================================
+# Evaluation-only profile. Mirrors the training config's model geometry so the
+# checkpoint loads cleanly, with a larger batch size since no gradients are held.
+#
+#   alloybert evaluate --config configs/eval.yaml --checkpoint outputs/ys_cls/best_model.pt
+# ==============================================================================
+
+stage: finetune
+task_type: classification
+notes: "Score a trained checkpoint on the held-out test split."
+
+epochs: 1              # unused at evaluation time; must stay >= 1 to validate
+batch_size: 16
+max_length: 512
+seed: 42
+
+optim:
+  lr: 1.0e-5
+
+sch:
+  name: linear
+  warmup_steps: 0
+
+num_labels: 2
+dropout: 0.1
+load_pretrained: false
+
+text_column: text
+target_column: YS_Class
+
+paths:
+  train_data: data/processed/ys_binary/train.pkl
+  val_data:   data/processed/ys_binary/val.pkl
+  test_data:  data/processed/ys_binary/test.pkl
+  tokenizer:  roberta-base
+  pretrained: ""
+  output_dir: outputs/eval
+
+device: auto
+dataloader:
+  num_workers: 0
+  pin_memory: false

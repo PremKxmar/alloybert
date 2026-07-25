@@ -1,0 +1,44 @@
+# ==============================================================================
+# Domain-adaptive masked-language pretraining on unlabelled alloy descriptions.
+#
+# Optional stage. Run it first, then point `paths.pretrained` in
+# configs/finetune_ys_cls.yaml at the resulting checkpoint and set
+# `load_pretrained: true`.
+# ==============================================================================
+
+stage: pretrain
+task_type: classification   # unused during MLM; kept so one schema covers both stages
+notes: "MLM domain adaptation of roberta-base on alloy descriptions."
+
+epochs: 10
+batch_size: 8
+max_length: 512
+seed: 42
+
+optim:
+  lr: 5.0e-5            # higher than fine-tuning: no labels to overfit
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+
+sch:
+  name: linear
+  warmup_steps: 100
+
+num_labels: 2
+dropout: 0.1
+load_pretrained: false
+
+text_column: text
+target_column: YS_Class
+
+paths:
+  train_data: data/processed/ys_binary/train.pkl
+  val_data:   data/processed/ys_binary/val.pkl
+  tokenizer:  roberta-base
+  pretrained: ""
+  output_dir: outputs/mlm
+
+device: auto
+dataloader:
+  num_workers: 0
+  pin_memory: false
