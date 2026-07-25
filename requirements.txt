@@ -1,0 +1,15 @@
+# Runtime dependencies for the full pipeline (training + baselines).
+# For a metrics-only or data-audit environment, `pip install -e .` is enough.
+
+numpy>=1.24
+pandas>=2.0
+pyyaml>=6.0
+matplotlib>=3.7
+
+# Transformer stack
+torch>=2.0
+transformers>=4.31
+tqdm>=4.65
+
+# Shallow baselines
+scikit-learn>=1.3

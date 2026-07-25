@@ -1,0 +1,19 @@
+# Normalise line endings across contributors.
+* text=auto eol=lf
+
+*.py    text diff=python
+*.md    text
+*.yaml  text
+*.yml   text
+*.csv   text
+
+# Keep notebook diffs from drowning out code review.
+*.ipynb linguist-documentation
+
+# Binary artefacts
+*.pkl   binary
+*.png   binary
+*.pt    binary
+
+# Report the repository as Python rather than Jupyter on GitHub.
+notebooks/* linguist-vendored

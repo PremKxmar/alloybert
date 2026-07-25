@@ -1,0 +1,47 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+.Python
+venv/
+.venv/
+env/
+
+# --- Testing / tooling ---
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# --- Notebooks ---
+.ipynb_checkpoints/
+
+# --- Training artefacts ---
+# Checkpoints are large and reproducible from configs/ — they are not tracked.
+outputs/
+runs/
+wandb/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# --- Data ---
+# Processed splits under data/processed/ are tracked so results are
+# reproducible; the raw source table is not redistributed. See data/README.md.
+data/raw/
+data/interim/
+data/external/
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
